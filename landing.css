@@ -1,0 +1,190 @@
+/* La pagina d'ingresso di Levante: i colori pieni dell'icona, come gli screenshot dello Store (V3). */
+:root {
+  --arancio: #ff8a3d;
+  --tramonto: #ff5a14;
+  --mare: #004dff;
+  --mare-chiaro: #3d9eff;
+  --corallo: #eb323c;
+  --notte: #0a1e5a;
+  --testo: #1d1d1f;
+  --grigio: #6e6e73;
+  --fondo: #f5f5f7;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  color: var(--testo);
+  background: var(--fondo);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+.testa {
+  text-align: center;
+  color: #fff;
+  padding: 64px 24px 72px;
+  background: linear-gradient(160deg, var(--mare-chiaro) 0%, var(--mare) 55%, var(--notte) 100%);
+}
+
+.icona {
+  width: 112px;
+  height: 112px;
+  border-radius: 25px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+  font-size: clamp(44px, 9vw, 72px);
+  letter-spacing: -0.02em;
+  margin: 20px 0 8px;
+}
+
+.carta {
+  display: block;
+  width: fit-content;
+  background: #fff;
+  color: var(--testo);
+  border-radius: 26px;
+  padding: 26px 34px 28px;
+  margin: 0 auto 32px;
+  max-width: 100%;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
+}
+
+.etichetta {
+  display: inline-block;
+  background: var(--corallo);
+  color: #fff;
+  font-weight: 800;
+  font-size: clamp(22px, 4vw, 28px);
+  padding: 4px 16px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.carta p { margin: 0; }
+
+.titolo {
+  font-size: clamp(24px, 4.4vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.secondo {
+  font-size: clamp(19px, 3.2vw, 24px);
+  font-weight: 700;
+  margin-top: 4px !important;
+}
+
+.descrizione {
+  font-size: clamp(16px, 2.6vw, 19px);
+  color: #6e5c46;
+  margin-top: 10px !important;
+}
+
+.scarica {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #000;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 19px;
+  padding: 16px 28px;
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+.scarica svg { width: 20px; height: 24px; }
+.scarica:hover { transform: translateY(-1px); }
+
+.nota {
+  margin: 18px 0 0;
+  font-size: 15px;
+  opacity: 0.85;
+}
+
+.vetrina {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  padding: 0 24px;
+  margin: -40px auto 0;
+  max-width: 1080px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.vetrina img {
+  width: min(300px, 72vw);
+  height: auto;
+  flex: none;
+  border-radius: 28px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+  scroll-snap-align: center;
+}
+
+.funzioni {
+  max-width: 980px;
+  margin: 64px auto 0;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.funzioni article {
+  background: #fff;
+  border-radius: 22px;
+  padding: 26px 26px 22px;
+  border-top: 6px solid var(--mare);
+}
+
+.funzioni article:nth-child(2) { border-top-color: var(--tramonto); }
+.funzioni article:nth-child(3) { border-top-color: var(--corallo); }
+.funzioni article:nth-child(4) { border-top-color: var(--mare-chiaro); }
+.funzioni article:nth-child(5) { border-top-color: var(--arancio); }
+
+.funzioni h2 {
+  font-size: 21px;
+  line-height: 1.25;
+  margin: 0 0 10px;
+}
+
+.funzioni p {
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--grigio);
+  margin: 0;
+}
+
+.fine {
+  text-align: center;
+  margin: 72px auto 0;
+  padding: 56px 24px;
+  color: #fff;
+  background: linear-gradient(160deg, var(--arancio), var(--tramonto));
+}
+
+.fine h2 {
+  font-size: clamp(26px, 5vw, 36px);
+  margin: 0 0 24px;
+}
+
+.piede {
+  text-align: center;
+  font-size: 14px;
+  color: var(--grigio);
+  padding: 28px 24px 40px;
+}
+
+.piede p { margin: 6px 0; }
+
+@media (max-width: 700px) {
+  .vetrina { justify-content: flex-start; }
+}
